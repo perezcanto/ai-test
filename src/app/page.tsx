@@ -9,6 +9,7 @@ import { SearchBar } from '@/components/search-bar'
 import { NoteList } from '@/components/note-list'
 import { NoteEditor } from '@/components/note-editor'
 import { SettingsDialog } from '@/components/settings-dialog'
+import { LoadingScreen } from '@/components/ui/loading-screen'
 import { useNotesStore } from '@/store/notes-store'
 import { Note } from '@/types'
 
@@ -24,6 +25,7 @@ export default function Home() {
   
   const [isMobile, setIsMobile] = useState(false)
   const [showSidebar, setShowSidebar] = useState(true)
+  const [isInitialLoading, setIsInitialLoading] = useState(true)
 
   useEffect(() => {
     loadNotes()
@@ -39,6 +41,17 @@ export default function Home() {
     window.addEventListener('resize', checkMobile)
     return () => window.removeEventListener('resize', checkMobile)
   }, [])
+
+  // Handle initial loading
+  useEffect(() => {
+    if (!isLoading) {
+      // Add a small delay to show the loading screen for a better UX
+      const timer = setTimeout(() => {
+        setIsInitialLoading(false)
+      }, 1000)
+      return () => clearTimeout(timer)
+    }
+  }, [isLoading])
 
   const handleCreateNote = () => {
     const newNote = createNote('New Note')
@@ -62,15 +75,8 @@ export default function Home() {
     }
   }
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center h-screen">
-        <div className="text-center">
-          <Brain className="w-12 h-12 mx-auto mb-4 animate-pulse text-primary" />
-          <p>Loading your notes...</p>
-        </div>
-      </div>
-    )
+  if (isLoading || isInitialLoading) {
+    return <LoadingScreen message="Loading your notes..." />
   }
 
   return (
