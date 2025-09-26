@@ -13,6 +13,8 @@ export interface Note {
     suggestions?: string[]
     category?: string
     grammarChecked?: boolean
+    suggestionsApplied?: boolean
+    titleGenerated?: boolean
   }
 }
 

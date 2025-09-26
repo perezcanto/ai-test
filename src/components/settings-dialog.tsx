@@ -72,13 +72,13 @@ export function SettingsDialog() {
   }
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+    <Dialog open={isOpen}  onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
         <Button variant="ghost" size="icon">
-          <Settings className="h-4 w-4" />
+          <Settings className="w-4 h-4" />
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-2xl">
+      <DialogContent className="h-[90vh] max-w-2xl overflow-y-auto ">
         <DialogHeader>
           <DialogTitle>Settings</DialogTitle>
           <DialogDescription>
@@ -91,14 +91,14 @@ export function SettingsDialog() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Key className="h-4 w-4" />
+                <Key className="w-4 h-4" />
                 AI Features Status
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-sm text-muted-foreground">
-                <div className="mt-2 p-3 bg-green-500/10 border border-green-500/20 rounded-lg">
-                  <p className="font-medium text-green-400 mb-1 flex items-center gap-2">
+                <div className="p-3 mt-2 border rounded-lg bg-green-500/10 border-green-500/20">
+                  <p className="flex items-center gap-2 mb-1 font-medium text-green-400">
                     <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
                     Real AI Connected
                   </p>
@@ -173,14 +173,14 @@ export function SettingsDialog() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <p className="font-medium mb-2">Export Notes</p>
+                <p className="mb-2 font-medium">Export Notes</p>
                 <div className="flex gap-2">
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => handleExportNotes('json')}
                   >
-                    <Download className="h-4 w-4 mr-1" />
+                    <Download className="w-4 h-4 mr-1" />
                     JSON
                   </Button>
                   <Button
@@ -188,7 +188,7 @@ export function SettingsDialog() {
                     size="sm"
                     onClick={() => handleExportNotes('txt')}
                   >
-                    <Download className="h-4 w-4 mr-1" />
+                    <Download className="w-4 h-4 mr-1" />
                     Text
                   </Button>
                   <Button
@@ -196,14 +196,14 @@ export function SettingsDialog() {
                     size="sm"
                     onClick={() => handleExportNotes('md')}
                   >
-                    <Download className="h-4 w-4 mr-1" />
+                    <Download className="w-4 h-4 mr-1" />
                     Markdown
                   </Button>
                 </div>
               </div>
               
               <div>
-                <p className="font-medium mb-2">Import Notes</p>
+                <p className="mb-2 font-medium">Import Notes</p>
                 <div className="flex items-center gap-2">
                   <input
                     type="file"
@@ -217,26 +217,26 @@ export function SettingsDialog() {
                     size="sm"
                     onClick={() => document.getElementById('import-file')?.click()}
                   >
-                    <Upload className="h-4 w-4 mr-1" />
+                    <Upload className="w-4 h-4 mr-1" />
                     Import JSON
                   </Button>
                 </div>
-                <p className="text-xs text-muted-foreground mt-1">
+                <p className="mt-1 text-xs text-muted-foreground">
                   Only JSON files exported from this app are supported
                 </p>
               </div>
               
               <div className="pt-4 border-t">
-                <p className="font-medium mb-2 text-destructive">Danger Zone</p>
+                <p className="mb-2 font-medium text-destructive">Danger Zone</p>
                 <Button
                   variant="destructive"
                   size="sm"
                   onClick={handleClearAllData}
                 >
-                  <Trash2 className="h-4 w-4 mr-1" />
+                  <Trash2 className="w-4 h-4 mr-1" />
                   Clear All Data
                 </Button>
-                <p className="text-xs text-muted-foreground mt-1">
+                <p className="mt-1 text-xs text-muted-foreground">
                   This will permanently delete all notes and settings
                 </p>
               </div>
@@ -249,7 +249,7 @@ export function SettingsDialog() {
               <CardTitle>About</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-sm text-muted-foreground space-y-1">
+              <div className="space-y-1 text-sm text-muted-foreground">
                 <p><strong>AI Notes App</strong> v1.0.0</p>
                 <p>A sophisticated note-taking app with AI-powered features</p>
                 <p>Built with Next.js, TypeScript, and Tailwind CSS</p>

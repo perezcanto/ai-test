@@ -64,9 +64,9 @@ export default function Home() {
 
   if (isLoading) {
     return (
-      <div className="h-screen flex items-center justify-center">
+      <div className="flex items-center justify-center h-screen">
         <div className="text-center">
-          <Brain className="h-12 w-12 mx-auto mb-4 animate-pulse text-primary" />
+          <Brain className="w-12 h-12 mx-auto mb-4 animate-pulse text-primary" />
           <p>Loading your notes...</p>
         </div>
       </div>
@@ -75,37 +75,33 @@ export default function Home() {
 
   return (
     <TooltipProvider>
-      <div className="h-screen flex bg-background">
+      <div className="flex h-screen bg-background">
         {/* Sidebar */}
         <motion.div
           initial={false}
-          animate={{
-            width: showSidebar ? (isMobile ? '100%' : '420px') : '0px',
-            opacity: showSidebar ? 1 : 0
-          }}
+    
           transition={{ duration: 0.3, ease: 'easeInOut' }}
-          className="border-r bg-card/50 backdrop-blur-sm overflow-hidden shadow-lg"
+          className="max-w-lg overflow-hidden border-r shadow-lg bg-card/50 backdrop-blur-sm"
         >
-          <div className="h-full flex flex-col">
+          <div className="flex flex-col h-full">
             {/* Header */}
             <div className="p-6 border-b bg-gradient-to-r from-primary/5 to-transparent">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
                   <div className="p-2 bg-primary/10 rounded-xl">
-                    <Brain className="h-6 w-6 text-primary" />
+                    <Brain className="w-6 h-6 text-primary" />
                   </div>
                   <div>
-                    <h1 className="text-xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
-                      AI Notes
+                    <h1 className="text-xl font-bold text-transparent bg-gradient-to-r from-primary to-primary/70 bg-clip-text">
+                      AI Notes application
                     </h1>
-                    <p className="text-xs text-muted-foreground">Intelligent note-taking</p>
                   </div>
                 </div>
                 <SettingsDialog />
               </div>
               
-              <Button onClick={handleCreateNote} className="w-full mb-4 h-11 bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary shadow-lg hover:shadow-xl transition-all duration-300">
-                <Plus className="h-4 w-4 mr-2" />
+              <Button onClick={handleCreateNote} className="w-full mb-4 transition-all duration-300 border shadow-lg border-primary/10 h-11 bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary hover:shadow-xl">
+                <Plus className="w-4 h-4 mr-2" />
                 New Note
               </Button>
               
@@ -118,10 +114,10 @@ export default function Home() {
             </div>
 
             {/* Footer */}
-            <div className="p-4 border-t bg-muted/20 text-center">
+            <div className="p-4 text-center border-t bg-muted/20">
               <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-                <div className="flex items-center gap-1 px-3 py-1 bg-muted/50 rounded-full">
-                  <FileText className="h-3 w-3" />
+                <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-muted/50">
+                  <FileText className="w-3 h-3" />
                   <span className="font-medium">{notes.length}</span>
                   <span>notes</span>
                 </div>
@@ -131,7 +127,7 @@ export default function Home() {
         </motion.div>
 
         {/* Main Content */}
-        <div className="flex-1 flex flex-col">
+        <div className="flex flex-col flex-1">
           {isMobile && selectedNote && (
             <div className="p-2 border-b">
               <Button variant="ghost" onClick={handleBackToList}>
@@ -150,23 +146,23 @@ export default function Home() {
 
         {/* Welcome Screen for Desktop */}
         {!isMobile && !selectedNote && (
-          <div className="flex-1 flex items-center justify-center bg-gradient-to-br from-background via-background to-primary/5">
+          <div className="flex items-center justify-center flex-1 max-w-lg border-l border-primary/10 bg-gradient-to-br from-background via-background to-primary/5">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
-              className="text-center max-w-2xl px-8"
+              className="px-8 text-center"
             >
               <div className="relative mb-8">
-                <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full"></div>
-                <Brain className="relative h-32 w-32 mx-auto text-primary drop-shadow-2xl" />
+                <div className="absolute inset-0 rounded-full bg-primary/20 blur-3xl"></div>
+                <Brain className="relative w-32 h-32 mx-auto text-primary drop-shadow-2xl" />
               </div>
               
-              <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
+              <h2 className="mb-6 text-3xl font-bold bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text">
                 Welcome to AI Notes
               </h2>
               
-              <p className="text-xl text-muted-foreground mb-12 max-w-xl mx-auto leading-relaxed">
+              <p className="max-w-xl mx-auto mb-12 text-base leading-relaxed text-muted-foreground">
                 A sophisticated note-taking app powered by AI. Create, organize, and enhance your notes with intelligent features.
               </p>
               
@@ -174,41 +170,13 @@ export default function Home() {
                 <Button 
                   onClick={handleCreateNote} 
                   size="lg" 
-                  className="h-14 px-8 text-lg bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary shadow-2xl hover:shadow-3xl transition-all duration-500 transform hover:scale-105"
+                  className="px-8 text-lg transition-all duration-500 transform border shadow-2xl h-14 bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary hover:shadow-3xl border-primary/10 "
                 >
-                  <Plus className="h-6 w-6 mr-3" />
+                  <Plus className="w-6 h-6 mr-3" />
                   Create Your First Note
                 </Button>
                 
-                <div className="grid grid-cols-2 gap-6 max-w-lg mx-auto">
-                  <div className="flex items-center gap-3 p-4 bg-card/50 backdrop-blur-sm rounded-xl border border-primary/10 hover:border-primary/20 transition-colors">
-                    <div className="p-2 bg-primary/10 rounded-lg">
-                      <Sparkles className="h-5 w-5 text-primary" />
-                    </div>
-                    <span className="font-medium">AI Summarization</span>
-                  </div>
-                  
-                  <div className="flex items-center gap-3 p-4 bg-card/50 backdrop-blur-sm rounded-xl border border-primary/10 hover:border-primary/20 transition-colors">
-                    <div className="p-2 bg-primary/10 rounded-lg">
-                      <Hash className="h-5 w-5 text-primary" />
-                    </div>
-                    <span className="font-medium">Smart Categories</span>
-                  </div>
-                  
-                  <div className="flex items-center gap-3 p-4 bg-card/50 backdrop-blur-sm rounded-xl border border-primary/10 hover:border-primary/20 transition-colors">
-                    <div className="p-2 bg-primary/10 rounded-lg">
-                      <Search className="h-5 w-5 text-primary" />
-                    </div>
-                    <span className="font-medium">Intelligent Search</span>
-                  </div>
-                  
-                  <div className="flex items-center gap-3 p-4 bg-card/50 backdrop-blur-sm rounded-xl border border-primary/10 hover:border-primary/20 transition-colors">
-                    <div className="p-2 bg-primary/10 rounded-lg">
-                      <CheckCircle className="h-5 w-5 text-primary" />
-                    </div>
-                    <span className="font-medium">Grammar Check</span>
-                  </div>
-                </div>
+             
               </div>
             </motion.div>
           </div>

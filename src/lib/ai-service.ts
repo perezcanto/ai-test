@@ -149,6 +149,39 @@ class AIService {
     }
   }
 
+  async generateTitle(content: string): Promise<AIResponse> {
+    if (!this.hasValidAPI()) {
+      return { success: false, error: 'No API key configured' }
+    }
+
+    try {
+      const response = await this.groq!.chat.completions.create({
+        model: "llama-3.1-8b-instant",
+        messages: [
+          {
+            role: "system",
+            content: "You are a title generator. Create a concise, descriptive title (maximum 60 characters) based on the given content. The title should capture the main topic or theme. Return only the title without quotes or additional text."
+          },
+          {
+            role: "user",
+            content: content
+          }
+        ],
+        max_tokens: 20,
+        temperature: 0.7,
+      })
+
+      const title = response.choices[0]?.message?.content?.trim()
+      return { success: true, data: title }
+    } catch (error: any) {
+      console.error('AI title generation error:', error)
+      return { 
+        success: false, 
+        error: error.message || 'Failed to generate title'
+      }
+    }
+  }
+
   async checkGrammar(text: string): Promise<AIResponse> {
     if (!this.hasValidAPI()) {
       return { success: false, error: 'No API key configured' }
